@@ -34,7 +34,7 @@ class accumulator:
     #N=8 rams
     def __init__(self, N=8) -> None:
         self.N = N
-        self.ram = np.zeros((DEPTH, N)) #need better default value tbh
+        self.ram = np.zeros((DEPTH, N), np.int32) #need better default value tbh
     
     def step(self, c, out, first, half=0):
         #model each cycle of acc
@@ -58,8 +58,5 @@ def run_block(acc: accumulator, A, W, half):
     N = acc.N
     for tile in range(K//N):
         s = slice(tile * N, (tile + 1) * N) #tile * N : (tile + 1) * N
-        for c, out in systolic_array(A[:,s], W[:, s]):
+        for c, out in systolic_array(A[:,s], W[s, :]):
             acc.step(c, out, (tile==0), half)
-            
-        
-            
